@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine ECU Security Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">AUTOMOTIVE CYBERSECURITY PROTOTYPE</div><h1>Engine ECU Security Monitor</h1></div>
+  <div class="status"><span class="dot"></span> SIMULATION ACTIVE</div>
+</header>
+<main>
+  <div class="notice"><strong>Prototype mode:</strong> simulated Engine ECU messages and a local OEM dashboard. No real vehicle or manufacturer server is connected.</div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="oem">Manufacturer / OEM view</button>
+    <button class="tab" data-tab="owner">Vehicle owner view</button>
+  </nav>
+
+  <section id="oem" class="tab-content">
+    <div class="section-heading"><div><h2>OEM Fleet Security Overview</h2><p>Security incidents reported by the in-vehicle gateway simulation</p></div><button id="reset" class="secondary">Reset demo</button></div>
+    <div class="metrics">
+      <article class="metric"><span>Total messages</span><strong id="total">0</strong></article>
+      <article class="metric good"><span>Accepted</span><strong id="accepted">0</strong></article>
+      <article class="metric bad"><span>Rejected</span><strong id="rejected">0</strong></article>
+      <article class="metric warn"><span>Unauthorized ECU</span><strong id="unauthorized">0</strong></article>
+      <article class="metric warn"><span>HMAC failures</span><strong id="hmac">0</strong></article>
+      <article class="metric warn"><span>Replay alerts</span><strong id="replay">0</strong></article>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><div><h3>Security event history</h3><p>Newest events appear first</p></div><span class="pill">OEM MONITOR</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>ECU identity</th><th>Event</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="events"><tr><td colspan="5">No events yet. Run a demo below.</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="owner" class="tab-content hidden">
+    <div class="section-heading"><div><h2>Vehicle Owner View</h2><p>A simple warning/status summary for the vehicle user</p></div></div>
+    <div class="owner-card"><div class="owner-icon">!</div><div><h3 id="owner-title">No security event yet</h3><p id="owner-message">Run a demo scenario to see the vehicle owner's notification.</p></div></div>
+    <p class="muted">The owner sees a simple warning. Detailed attack classifications and event history are shown in the manufacturer view.</p>
+  </section>
+
+  <section class="demo">
+    <div class="section-heading"><div><h2>Test the Engine ECU security system</h2><p>Click each scenario and observe both dashboards.</p></div></div>
+    <div class="scenario-grid">
+      <button class="scenario valid" data-scenario="valid"><b>1. Genuine message</b><span>Valid HMAC + new sequence</span><em>Expected: ACCEPTED</em></button>
+      <button class="scenario tamper" data-scenario="tamper"><b>2. Tampered message</b><span>RPM changed after signing</span><em>Expected: REJECTED</em></button>
+      <button class="scenario replay" data-scenario="replay"><b>3. Replay attack</b><span>Previously used sequence number</span><em>Expected: REJECTED</em></button>
+      <button class="scenario fake" data-scenario="fake"><b>4. Fake ECU</b><span>Unregistered ECU identity</span><em>Expected: REJECTED</em></button>
+    </div>
+    <div id="result" class="result hidden" aria-live="polite"></div>
+  </section>
+  <footer>Educational prototype • Python + Flask + SQLite + HMAC-SHA256</footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
